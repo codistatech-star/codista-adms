@@ -4,7 +4,7 @@ compatibility_date = "2026-12-23"
 workers_dev = true
 
 [vars]
-ADMIN_INGEST_URL = "https://admin.codista.in"
+ADMIN_INGEST_URL = "https://codista-adms.codista-tech.workers.dev"
 
 [[routes]]
 pattern = "adms.codista.in"
