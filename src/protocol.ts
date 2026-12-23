@@ -83,21 +83,31 @@ export type OperlogUser = {
   pin: string;
   name: string;
   card: string;
+  cardReported: boolean;
   raw: string;
 };
+
+function fieldValue(fields: Record<string, string>, name: string) {
+  const key = Object.keys(fields).find((item) => item.toLowerCase() === name.toLowerCase());
+  return key ? fields[key] : undefined;
+}
 
 export function parseOperlogUsers(body: string): OperlogUser[] {
   const users: OperlogUser[] = [];
   for (const raw of body.split(/\r?\n/)) {
     const line = raw.trim();
-    if (!line.toUpperCase().startsWith("USER ")) continue;
-    const fields = parseTabFields(line.slice(5));
-    const pin = (fields.PIN ?? "").trim();
+    const upper = line.toUpperCase();
+    if (!upper.startsWith("USER ") && !/(?:^|[\t ])PIN=/i.test(line)) continue;
+    if (upper.startsWith("OPLOG") || upper.startsWith("FP ") || upper.startsWith("FACE ")) continue;
+    const fields = parseTabFields(upper.startsWith("USER ") ? line.slice(5) : line);
+    const pin = (fieldValue(fields, "PIN") ?? "").trim();
     if (!pin) continue;
+    const cardValue = fieldValue(fields, "Card");
     users.push({
       pin,
-      name: (fields.Name ?? "").trim(),
-      card: (fields.Card ?? "").trim(),
+      name: (fieldValue(fields, "Name") ?? "").trim(),
+      card: (cardValue ?? "").trim(),
+      cardReported: cardValue !== undefined,
       raw: line,
     });
   }

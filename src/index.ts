@@ -91,6 +91,7 @@ async function handleIclock(request: Request, env: Env): Promise<Response> {
           biometricId: user.pin,
           name: user.name,
           card: user.card,
+          cardReported: user.cardReported,
         });
       }
       return plainText(count > 0 ? `OK: ${count}` : "OK");
@@ -109,6 +110,7 @@ async function handleIclock(request: Request, env: Env): Promise<Response> {
           biometricId: user.pin,
           name: user.name,
           card: user.card,
+          cardReported: user.cardReported,
         });
       }
     }
