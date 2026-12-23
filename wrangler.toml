@@ -1,0 +1,16 @@
+name = "codista-adms"
+main = "src/index.ts"
+compatibility_date = "2026-12-23"
+workers_dev = true
+
+[vars]
+ADMIN_INGEST_URL = "https://admin.codista.in"
+
+[[routes]]
+pattern = "adms.codista.in"
+custom_domain = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "codista-adms"
+database_id = "00000000-0000-0000-0000-000000000000"

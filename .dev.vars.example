@@ -1,0 +1,2 @@
+ADMS_SHARED_SECRET="replace-with-a-long-random-secret"
+ADMIN_INGEST_URL="http://localhost:3000"
