@@ -45,6 +45,14 @@ async function handleIclock(request: Request, env: Env): Promise<Response> {
     await touchDevice(env.DB, serial, parseFirmware(query.INFO));
     const command = await takeNextCommand(env.DB, serial);
     if (!command) return plainText("OK");
+    try {
+      await postAdmin(env, "/api/adms/command-sent", {
+        serialNumber: serial,
+        cmdId: command.cmd_id,
+      });
+    } catch {
+      // Device delivery must continue even if Admin status notify fails.
+    }
     return plainText(`C:${command.cmd_id}:${command.payload}`);
   }
 
