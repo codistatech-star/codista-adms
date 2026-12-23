@@ -1,4 +1,4 @@
-# Codista ADMS Worker
+# Codista ADMS Workers
 
 Cloudflare Worker for the ZKTeco K40 Pro. Codista Admin stays on Vercel. This Worker owns `/iclock/*`, the D1 allowlist, and the command queue.
 
