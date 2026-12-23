@@ -11,9 +11,9 @@ Cloudflare Worker for the ZKTeco K40 Pro. Codista Admin stays on Vercel. This Wo
 5. `npm run d1:migrate`
 6. `npx wrangler secret put ADMS_SHARED_SECRET`
 7. Set `ADMIN_INGEST_URL` in `wrangler.toml` if Admin is not `https://admin.codista.in`
-8. `npm run deploy` (custom domain `adms.codista.in` is already in `wrangler.toml`)
+8. `npm run deploy`
 
-Use the same `ADMS_SHARED_SECRET` and set `ADMS_WORKER_URL=https://adms.codista.in` on Admin.
+The Worker is served at `https://codista-adms.codista-tech.workers.dev`. Use the same `ADMS_SHARED_SECRET` and set `ADMS_WORKER_URL=https://codista-adms.codista-tech.workers.dev` on Admin.
 
 Local:
 

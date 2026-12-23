@@ -4,11 +4,7 @@ compatibility_date = "2026-12-23"
 workers_dev = true
 
 [vars]
-ADMIN_INGEST_URL = "https://codista-adms.codista-tech.workers.dev"
-
-[[routes]]
-pattern = "adms.codista.in"
-custom_domain = true
+ADMIN_INGEST_URL = "https://admin.codista.in"
 
 [[d1_databases]]
 binding = "DB"
